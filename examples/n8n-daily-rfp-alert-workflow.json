@@ -1,0 +1,136 @@
+{
+  "name": "Daily US Federal RFP & Grant Alerts (SAM.gov + Grants.gov -> Slack)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Weekday 8 AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rilafish~us-federal-contracts-grants-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"sources\": [\"sam.gov\", \"grants.gov\"],\n  \"keywords\": \"software AI\",\n  \"naicsCodes\": [\"541511\", \"541512\"],\n  \"setAside\": [\"SBA\", \"8A\", \"SDVOSBC\"],\n  \"postedWithinDays\": 3,\n  \"maxItems\": 25,\n  \"includeFullDetails\": true,\n  \"onlyNew\": true,\n  \"stateStoreName\": \"n8n-daily-govcon-alerts\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-govcon-fetch-2",
+      "name": "Run SAM.gov + Grants.gov Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "non-empty-title",
+              "leftValue": "={{ $json.opportunityId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-new-opps-3",
+      "name": "Has New Opportunities?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"*New Federal Opportunity [{{ $json.source }}]*\\n*<{{ $json.uiLink }}|{{ $json.title }}>*\\n• *Agency:* {{ $json.agency || 'N/A' }} {{ $json.subAgency ? '(' + $json.subAgency + ')' : '' }}\\n• *Solicitation #:* {{ $json.solicitationNumber || $json.opportunityId }} | *Type:* {{ $json.noticeType }}\\n• *Set-Aside:* {{ $json.setAside || 'Open / N/A' }}\\n• *Deadline:* {{ $json.responseDeadline ? $json.responseDeadline.slice(0, 10) : 'TBD' }} ({{ $json.daysUntilDeadline !== null ? $json.daysUntilDeadline + ' days left' : 'N/A' }})\\n• *Contacts:* {{ ($json.extractedEmails && $json.extractedEmails.length) ? $json.extractedEmails.join(', ') : 'See notice' }}\"\n}"
+      },
+      "id": "slack-webhook-4",
+      "name": "Post Alert to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Weekday 8 AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run SAM.gov + Grants.gov Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SAM.gov + Grants.gov Actor": {
+      "main": [
+        [
+          {
+            "node": "Has New Opportunities?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Opportunities?": {
+      "main": [
+        [
+          {
+            "node": "Post Alert to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

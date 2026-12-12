@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-us-federal-contracts-grants": {
+      "url": "https://mcp.apify.com/?actors=rilafish/us-federal-contracts-grants-mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "us-federal-contracts-grants-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server & Automation Kit for US Federal Contracts (SAM.gov) & Grants (Grants.gov) — Contracting Officer Emails, RFPs, SBIR & Set-Asides",
+  "type": "module",
+  "license": "MIT",
+  "author": "RilaFish",
+  "bin": {
+    "govcon-mcp": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node bin/cli.mjs --mcp",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RilaFish/us-federal-contracts-grants-mcp.git"
+  },
+  "homepage": "https://apify.com/rilafish/us-federal-contracts-grants-mcp",
+  "bugs": {
+    "url": "https://github.com/RilaFish/us-federal-contracts-grants-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "sam-gov",
+    "grants-gov",
+    "govcon",
+    "federal-contracts",
+    "sbir",
+    "apify"
+  ]
+}
