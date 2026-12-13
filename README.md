@@ -4,6 +4,7 @@
 [![Node.js >=18](https://img.shields.io/badge/Node.js-%3E%3D18-339933.svg)](https://nodejs.org/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%26%20Stdio-7c3aed.svg)](https://modelcontextprotocol.io/)
 [![Apify Store](https://img.shields.io/badge/Apify%20Actor-Live-00d1b2.svg)](https://apify.com/rilafish/us-federal-contracts-grants-mcp)
+[![Glama MCP Server](https://glama.ai/mcp/servers/RilaFish/us-federal-contracts-grants-mcp/badge)](https://glama.ai/mcp/servers/RilaFish/us-federal-contracts-grants-mcp)
 
 Connect **Claude Desktop, Cursor, Claude Code, Windsurf, n8n, or any MCP client** to live US federal contract solicitations (**SAM.gov**) and federal funding opportunities (**Grants.gov**) in one unified, LLM-ready schema.
 
@@ -92,6 +93,29 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 ## Local Stdio MCP Server & CLI (`bin/cli.mjs`)
 
 Prefer a local zero-dependency **stdio** MCP server (or Docker container) that exposes the `search_federal_opportunities` tool over JSON-RPC 2.0?
+
+### Run via `npx` Directly from GitHub (Zero Clone)
+
+```bash
+export APIFY_TOKEN="YOUR_APIFY_TOKEN"
+npx -y github:RilaFish/us-federal-contracts-grants-mcp --search "cybersecurity" --naics 541511,541512 --set-aside SBA,8A --max-items 10
+```
+
+Configure any stdio MCP client (Claude Desktop, Cursor, Windsurf, Inspector) using `npx`:
+
+```json
+{
+  "mcpServers": {
+    "us-federal-contracts-grants-stdio": {
+      "command": "npx",
+      "args": ["-y", "github:RilaFish/us-federal-contracts-grants-mcp", "--mcp"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
 
 ### Run Locally via Node.js (>= 18)
 
@@ -266,6 +290,15 @@ This open-source repository provides the MCP connector, local stdio JSON-RPC pro
 - **Apify Store Page**: <https://apify.com/rilafish/us-federal-contracts-grants-mcp>
 - **Pay-Per-Event Rate**: `$0.0025` per delivered opportunity (`$2.50 / 1,000 opportunities`)
 - **Zero Wasted Spend**: `$0.00` on 0 matching results or duplicates skipped by `onlyNew: true`
+
+---
+
+## Try Online on Glama
+
+View this server on the [Glama MCP Directory](https://glama.ai/mcp/servers/RilaFish/us-federal-contracts-grants-mcp) where you can:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 

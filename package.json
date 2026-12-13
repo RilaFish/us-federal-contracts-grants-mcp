@@ -1,5 +1,6 @@
 {
   "name": "us-federal-contracts-grants-mcp",
+  "mcpName": "io.github.RilaFish/us-federal-contracts-grants-mcp",
   "version": "1.0.0",
   "description": "MCP Server & Automation Kit for US Federal Contracts (SAM.gov) & Grants (Grants.gov) — Contracting Officer Emails, RFPs, SBIR & Set-Asides",
   "type": "module",
@@ -8,6 +9,15 @@
   "bin": {
     "govcon-mcp": "bin/cli.mjs"
   },
+  "files": [
+    "bin",
+    "examples",
+    "glama.json",
+    "LICENSE",
+    "mcp-config.example.json",
+    "README.md",
+    "server.json"
+  ],
   "scripts": {
     "start": "node bin/cli.mjs --mcp",
     "test": "node --test tests/*.test.js"
