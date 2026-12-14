@@ -15,6 +15,8 @@ Connect **Claude Desktop, Cursor, Claude Code, Windsurf, n8n, or any MCP client*
 - **GovCon Filters Built In** — NAICS, PSC, small business set-asides (`SBA`, `8A`, `SDVOSBC`, `WOSB`, `HUBZone`), notice types, state, agency, recency, and incremental `onlyNew` deduplication
 - **Transparent Pay-Per-Event Pricing** — `$2.50 / 1,000 opportunities` (`$0.0025` each), `$0` on empty runs or skipped duplicates
 
+![US Federal Contracts and Grants MCP Preview](https://rilafish.github.io/assets/previews/us-federal-contracts-grants-mcp-preview.png)
+
 ---
 
 ## Quick Start: 1-Click Hosted MCP (Recommended)
