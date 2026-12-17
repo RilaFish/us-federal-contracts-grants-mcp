@@ -1,5 +1,7 @@
 # US Federal Contracts & Grants MCP Server (SAM.gov + Grants.gov)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-rilafish-us-federal-contracts-grants-mcp-d2ea60f6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-rilafish-us-federal-contracts-grants-mcp-d2ea60f6)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >=18](https://img.shields.io/badge/Node.js-%3E%3D18-339933.svg)](https://nodejs.org/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%26%20Stdio-7c3aed.svg)](https://modelcontextprotocol.io/)
