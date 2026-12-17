@@ -3,8 +3,17 @@
   "name": "io.github.RilaFish/us-federal-contracts-grants-mcp",
   "title": "US Federal Contracts & Grants (SAM.gov + Grants.gov) MCP",
   "description": "Search live US federal contracts (SAM.gov) & grants (Grants.gov) with officer emails and RFPs.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://apify.com/rilafish/us-federal-contracts-grants-mcp",
+  "icons": [
+    {
+      "src": "https://rilafish.dev/assets/icons/us-federal-contracts-grants-mcp.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/RilaFish/us-federal-contracts-grants-mcp",
     "source": "github"
