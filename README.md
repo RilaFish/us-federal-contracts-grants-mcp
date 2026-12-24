@@ -15,7 +15,7 @@ Connect **Claude Desktop, Cursor, Claude Code, Windsurf, n8n, or any MCP client*
 - **GovCon Filters Built In** — NAICS, PSC, small business set-asides (`SBA`, `8A`, `SDVOSBC`, `WOSB`, `HUBZone`), notice types, state, agency, recency, and incremental `onlyNew` deduplication
 - **Transparent Pay-Per-Event Pricing** — `$2.50 / 1,000 opportunities` (`$0.0025` each), `$0` on empty runs or skipped duplicates
 
-![US Federal Contracts and Grants MCP Preview](https://rilafish.github.io/assets/previews/us-federal-contracts-grants-mcp-preview.png)
+![US Federal Contracts and Grants MCP Preview](https://rilafish.dev/assets/previews/us-federal-contracts-grants-mcp-preview.png)
 
 ---
 
@@ -316,7 +316,7 @@ View this server on the [Glama MCP Directory](https://glama.ai/mcp/servers/RilaF
 | **Google Patents & Prior-Art Claims MCP** | `$5.00 / 1K patents` | [Apify Store](https://apify.com/rilafish/google-patents-prior-art-mcp) | [GitHub](https://github.com/RilaFish/google-patents-prior-art-mcp) | `https://mcp.apify.com/?actors=rilafish/google-patents-prior-art-mcp` |
 | **SEC Form D Startup Funding & VC Deal Leads MCP** | `$4.00 / 1K filings` | [Apify Store](https://apify.com/rilafish/sec-form-d-funding-leads-mcp) | [GitHub](https://github.com/RilaFish/sec-form-d-funding-leads-mcp) | `https://mcp.apify.com/?tools=rilafish/sec-form-d-funding-leads-mcp` |
 
-Explore all 7 RilaFish MCP servers and the interactive 1-click MCP config generator at **[rilafish.github.io](https://rilafish.github.io/)**.
+Explore all 7 RilaFish MCP servers and the interactive 1-click MCP config generator at **[rilafish.dev](https://rilafish.dev/)**.
 
 ---
 
